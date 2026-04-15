@@ -1,0 +1,17 @@
+﻿---
+description: Ledger Gamification Hub — stack, architecture, and non-regression expectations
+alwaysApply: true
+---
+
+# Project context
+
+- **Stack**: Vite 6, React 18 (`package.json`). Entry: `index.html` → `src/main.jsx` → `src/App.jsx` (default export).
+- **Architecture**: The UI is intentionally **monolithic** in `src/App.jsx` — design tokens (`T`), style map (`s`), data/constants, and components live together; inline style objects only (no CSS framework or external UI library).
+- **Fonts**: Google Fonts (DM Sans, Space Mono) are injected from `App.jsx` on load.
+- **Demo behavior**: Loot cooldown key `ledger_loot_last_opened` is cleared on mount for demo; README documents this — preserve unless explicitly changing demo/production behavior.
+
+## Agent expectations
+
+- Preserve **behavior** and **user-visible copy** unless the task says otherwise.
+- Do **not** split or reorganize `App.jsx` into multiple files unless the user explicitly requests that migration.
+- Match existing patterns: functional components, hooks, section comments (`/* ─── ... ─── */`), naming (`s`, `T`).

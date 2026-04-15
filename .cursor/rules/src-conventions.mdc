@@ -1,0 +1,12 @@
+﻿---
+description: Conventions when editing JavaScript/JSX source in src/
+globs: src/**/*.{js,jsx}
+alwaysApply: false
+---
+
+# Source editing conventions
+
+- Use **functional components** and React hooks; no class components.
+- Keep **inline style objects** via the existing `s` helper map and `T` tokens; do not introduce Tailwind, CSS modules, or styled-components unless the project owner asks.
+- Preserve the **sectioned structure** in `App.jsx` (tokens, data, styles, components, tabs, main app).
+- Prefer **small, local changes**; avoid drive-by refactors across unrelated sections.
